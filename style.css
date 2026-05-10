@@ -1,0 +1,296 @@
+/* ── Google Fonts ─────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+
+/* ── Design Tokens ────────────────────────────────────────────────── */
+:root {
+  --bg-top:        #1a0a00;
+  --bg-bottom:     #c97a3a;
+  --card-bg:       rgba(30, 10, 0, 0.75);
+  --card-border:   rgba(180, 100, 30, 0.35);
+  --input-bg:      #2e0f05;
+  --input-border:  #7a3810;
+  --accent:        #c97a3a;
+  --accent-dark:   #8b4a18;
+  --text-light:    #f5e8d0;
+  --text-muted:    #b88a60;
+  --robo-color:    #f5e8d0;
+  --munch-color:   #c97a3a;
+  --radius-card:   18px;
+  --radius-input:  12px;
+  --shadow:        0 8px 32px rgba(0,0,0,0.55);
+}
+
+/* ── Reset ────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(160deg, var(--bg-top) 0%, #5c2200 55%, var(--bg-bottom) 100%);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 32px 16px 48px;
+  font-family: 'Crimson Text', Georgia, serif;
+  color: var(--text-light);
+}
+
+/* ── App Shell ────────────────────────────────────────────────────── */
+.app-shell {
+  width: 100%;
+  max-width: 420px;
+  background: linear-gradient(175deg, rgba(20,6,0,0.92) 0%, rgba(90,35,5,0.85) 100%);
+  border: 1px solid var(--card-border);
+  border-radius: 28px;
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(255,200,120,0.1);
+  overflow: hidden;
+  padding-bottom: 24px;
+}
+
+/* ── Header ───────────────────────────────────────────────────────── */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px 12px;
+  border-bottom: 1px solid var(--card-border);
+}
+
+.logo { font-family: 'Cinzel', serif; font-size: 1.6rem; letter-spacing: 2px; }
+.logo-robo  { color: var(--robo-color); font-weight: 700; }
+.logo-munch { color: var(--munch-color); font-weight: 400; font-size: 1rem; letter-spacing: 4px; text-transform: uppercase; margin-left: 2px; }
+
+.avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  object-fit: cover;
+  box-shadow: 0 0 12px rgba(201,122,58,0.5);
+}
+
+/* ── Sections ─────────────────────────────────────────────────────── */
+.studio-section {
+  padding: 20px 20px 0;
+}
+
+.chat-section { margin-top: 10px; }
+
+.section-title {
+  font-family: 'Cinzel', serif;
+  font-size: 1rem;
+  color: var(--text-muted);
+  letter-spacing: 3px;
+  text-align: center;
+  margin-bottom: 14px;
+  text-transform: uppercase;
+}
+
+/* ── Image Output Box ─────────────────────────────────────────────── */
+.image-output-box {
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: #0d0403;
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  position: relative;
+}
+
+.image-output-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-card);
+}
+
+.placeholder-text {
+  color: var(--text-muted);
+  font-style: italic;
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 16px;
+}
+
+/* ── Prompt Row ───────────────────────────────────────────────────── */
+.prompt-row {
+  display: flex;
+  align-items: center;
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-input);
+  padding: 8px 10px 8px 14px;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.prompt-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-light);
+  font-family: 'Crimson Text', serif;
+  font-size: 1rem;
+  caret-color: var(--accent);
+}
+
+.prompt-input::placeholder { color: var(--text-muted); }
+
+/* ── Paint Button ─────────────────────────────────────────────────── */
+.paint-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: var(--accent-dark);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, transform 0.1s;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+.paint-btn:hover  { background: var(--accent); }
+.paint-btn:active { transform: scale(0.92); }
+
+.paint-btn img { width: 22px; height: 22px; object-fit: contain; }
+
+/* ── Chat Output Box ──────────────────────────────────────────────── */
+.chat-output-box {
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-card);
+  padding: 14px;
+  min-height: 130px;
+  max-height: 220px;
+  overflow-y: auto;
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  scroll-behavior: smooth;
+}
+
+.chat-output-box::-webkit-scrollbar { width: 4px; }
+.chat-output-box::-webkit-scrollbar-track { background: transparent; }
+.chat-output-box::-webkit-scrollbar-thumb { background: var(--accent-dark); border-radius: 4px; }
+
+.chat-bubble {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--text-light);
+}
+
+.chat-bubble .label { font-weight: 700; font-style: italic; }
+.chat-bubble .label.you   { color: #e8c490; }
+.chat-bubble .label.munch { color: var(--accent); }
+
+.chat-welcome {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.chat-welcome strong { color: var(--accent); }
+
+/* ── Chat Input Row ───────────────────────────────────────────────── */
+.chat-input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.chat-input {
+  flex: 1;
+  background: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-input);
+  padding: 10px 14px;
+  color: var(--text-light);
+  font-family: 'Crimson Text', serif;
+  font-size: 1rem;
+  outline: none;
+  caret-color: var(--accent);
+  transition: border-color 0.2s;
+}
+
+.chat-input:focus { border-color: var(--accent); }
+.chat-input::placeholder { color: var(--text-muted); }
+
+/* ── Mic / Send Buttons ───────────────────────────────────────────── */
+.mic-btn, .send-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.2s, transform 0.1s;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+}
+
+.mic-btn  { background: var(--accent-dark); }
+.send-btn { background: var(--accent-dark); }
+
+.mic-btn:hover,  .send-btn:hover  { background: var(--accent); }
+.mic-btn:active, .send-btn:active { transform: scale(0.92); }
+
+.mic-btn img, .send-btn img { width: 20px; height: 20px; object-fit: contain; }
+
+/* ── Mic recording state ──────────────────────────────────────────── */
+.mic-btn.recording {
+  background: #8b0000;
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(139,0,0,0.6); }
+  50%       { box-shadow: 0 0 0 8px rgba(139,0,0,0); }
+}
+
+/* ── Status Messages ──────────────────────────────────────────────── */
+.status-msg {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-style: italic;
+  text-align: center;
+  min-height: 18px;
+  margin-top: 6px;
+}
+
+/* ── Loading Spinner Overlay ──────────────────────────────────────── */
+.spinner {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--text-muted);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Loading state for image box ──────────────────────────────────── */
+.image-output-box.loading::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-card);
+}

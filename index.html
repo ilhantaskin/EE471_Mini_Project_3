@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RoboMunch – Artist Chatbot</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="logo">
+        <span class="logo-robo">ROBO</span><span class="logo-munch">MUNCH</span>
+      </div>
+      <img src="assets/avatar.png" alt="RoboMunch Avatar" class="avatar" />
+    </header>
+
+    <!-- ART STUDIO -->
+    <section class="studio-section">
+      <h2 class="section-title">Art Studio</h2>
+
+      <div class="image-output-box" id="imageOutputBox">
+        <span class="placeholder-text">Your masterpiece will appear here…</span>
+      </div>
+
+      <div class="prompt-row">
+        <input
+          type="text"
+          id="promptInput"
+          class="prompt-input"
+          placeholder="Type your prompt here."
+        />
+        <button class="paint-btn" id="paintBtn" title="Paint">
+          <img src="assets/paint.png" alt="Paint" />
+        </button>
+      </div>
+
+      <div id="artStatus" class="status-msg"></div>
+    </section>
+
+    <!-- CHAT STUDIO -->
+    <section class="studio-section chat-section">
+      <h2 class="section-title">Chat Studio</h2>
+
+      <div class="chat-output-box" id="chatOutputBox">
+        <p class="chat-welcome"><strong>MUNCH:</strong> Hello! I am RoboMunch, your digital artist companion. Ask me anything about art, or let me suggest a prompt for you to paint!</p>
+      </div>
+
+      <div class="chat-input-row">
+        <button class="mic-btn" id="micBtn" title="Voice Input">
+          <img src="assets/mic.png" alt="Mic" />
+        </button>
+        <input
+          type="text"
+          id="chatInput"
+          class="chat-input"
+          placeholder="Type your message here."
+        />
+        <button class="send-btn" id="sendBtn" title="Send">
+          <img src="assets/send.png" alt="Send" />
+        </button>
+      </div>
+
+      <div id="chatStatus" class="status-msg"></div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
